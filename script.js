@@ -758,6 +758,8 @@ async function playCinemaDraw(names, winnerName) {
   if (!names.length || !winnerName) return;
 
   screen.hidden = false;
+  document.getElementById("repeatWinner").hidden = true;
+  close.onclick = () => { screen.hidden = true; };
   document.getElementById("cinemaSound").hidden = false;
   screen.classList.remove("winner");
   close.hidden = true;
@@ -801,6 +803,8 @@ async function playCinemaDraw(names, winnerName) {
     items[index].classList.add("active");
 
     nameBox.textContent = names[index];
+    nameBox.animate([{transform:'rotateX(-65deg) scale(.85)',opacity:.45},{transform:'rotateX(0) scale(1)',opacity:1}],{duration:Math.min(400,65+650*Math.pow(i/rounds,4))});
+    if (items[index].offsetTop < list.scrollTop || items[index].offsetTop + items[index].offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = items[index].offsetTop - list.offsetTop - list.clientHeight/2;
     if (!activeNarration) cinemaTick(1000, 0.05);
 
     const delay =
@@ -828,8 +832,10 @@ async function playCinemaDraw(names, winnerName) {
     winnerName +
     " صاحب می‌باشند. این موفقیت شیرین و جایزه ۱۰ جی بی اینترنت رایگان مبارک‌تان باد!";
 playFestivalSound();
-  await playNarration(3);
+  launchConfetti();
   close.hidden = false;
+  await playNarration(3);
+  await speakWinner(winnerName);
 
   close.onclick = () => {
     screen.hidden = true;
@@ -974,6 +980,9 @@ db.collection("results")
     const prize = document.getElementById("winnerPrize");
 
     if (result.status !== "completed") {
+      document.getElementById("cinemaDraw").hidden = true;
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      document.getElementById("replayDraw").hidden = true;
       resultVersion++;
       lastFestivalDraw = null;
 
@@ -994,7 +1003,7 @@ db.collection("results")
     lastFestivalDraw = started;
     const version = ++resultVersion;
 
-    if (started && age >= -5000 && age < 10000 &&
+    if (started && age >= -5000 && age < 180000 &&
         Array.isArray(result.participants) &&
         result.participants.length &&
         result.winnerName) {
@@ -1016,6 +1025,9 @@ db.collection("results")
     }
 
     if (version !== resultVersion) return;
+    const replay = document.getElementById('replayDraw');
+    replay.hidden = !(Array.isArray(result.participants) && result.participants.length && result.winnerName);
+    replay.onclick = async () => { replay.disabled = true; try { await unlockFestivalAudio(); await playCinemaDraw(result.participants,result.winnerName); } finally { replay.disabled = false; } };
 
     if (name)
       name.textContent = result.winnerName || "";
@@ -1054,127 +1066,84 @@ document.getElementById("testAudio")
       btn.textContent = "🔊 آزمایش صدا";
     }
   });
-// پاک‌سازی اتوماتیک پس از پایان جشنواره
+// پاک‌سازی فقط با تأیید مدیر انجام می‌شود.
+function speakWinner(name) {
+  const button = document.getElementById('repeatWinner');
+  button.hidden = false;
+  const say = () => new Promise(resolve => {
+    if (!window.speechSynthesis) { button.textContent = 'صدای فارسی در این مرورگر موجود نیست'; return resolve(); }
+    const voice = speechSynthesis.getVoices().find(v => /^fa(?:-|_)/i.test(v.lang));
+    if (!voice) { button.textContent = 'صدای فارسی موجود نیست؛ نام برنده روی صفحه است'; return resolve(); }
+    const u = new SpeechSynthesisUtterance('برنده خوش شانس جشنواره لاجورد هندوکش، محترم جناب '+name+' صاحب! جایزه ده جی بی اینترنت رایگان مبارک تان باد!');
+    u.lang = voice.lang; u.voice = voice; u.rate = .9;
+    u.onend = u.onerror = resolve;
+    speechSynthesis.cancel(); speechSynthesis.speak(u); setTimeout(resolve,20000);
+  });
+  button.onclick = say;
+  return say();
+}
+function launchConfetti() {
+  const canvas = document.getElementById('cinemaConfetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  const particles = Array.from({length:180},()=>({x:Math.random()*canvas.width,y:-Math.random()*canvas.height,v:2+Math.random()*6,r:3+Math.random()*6,c:['#ffd76a','#fff','#52baff','#ff8060'][Math.floor(Math.random()*4)]}));
+  const start = performance.now();
+  function frame(now){ctx.clearRect(0,0,canvas.width,canvas.height); if(now-start>6500 || document.getElementById('cinemaDraw').hidden)return; for(const p of particles){p.y+=p.v;p.x+=Math.sin(p.y/30);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.r,p.r*1.7);} requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+}
+
+// آغاز جشنواره جدید: حذف ثبت‌نام‌ها و بازنشانی نتیجه
 (() => {
-  const settingsRef = db.collection("Settings").doc("Genral");
-  const drawRef = db.collection("draws").doc("firstFestival");
-  const resultRef = db.collection("results").doc("firstFestival");
-
-  let cleaning = false;
-  let unsubscribe = null;
-  let timer = null;
-
-  async function resetFestival() {
-    if (cleaning) return;
-
+  const btn = document.getElementById("resetFestival");
+  const msg = document.getElementById("resetMessage");
+  const settings = db.collection("Settings").doc("Genral");
+  const draw = db.collection("draws").doc("firstFestival");
+  const result = db.collection("results").doc("firstFestival");
+  let busy = false;
+  async function isAdmin() {
     const user = auth.currentUser;
-    if (!user) return;
-
-    cleaning = true;
-
-    const msg = document.getElementById("festivalMessage");
-
+    if (!user) return false;
+    const doc = await db.collection("admin").doc(user.uid).get({source:"server"});
+    return auth.currentUser?.uid === user.uid && doc.exists && doc.data().role === "admin";
+  }
+  auth.onAuthStateChanged(async () => {
+    btn.disabled = true;
+    try { btn.disabled = busy || !(await isAdmin()); } catch(e) { console.error(e); }
+  });
+  btn.addEventListener("click", async () => {
+    if (busy) return;
+    if (!confirm("تمام ثبت‌نام‌ها و نتیجه قبلی برای همیشه حذف می‌شوند. جشنواره جدید آغاز شود؟")) return;
+    busy = true; btn.disabled = true;
+    const controls = ["openRegistration","closeRegistration","startDraw"].map(id=>document.getElementById(id));
+    controls.forEach(el=>el.disabled=true);
     try {
-      const admin = await db.collection("admin")
-        .doc(user.uid).get({ source: "server" });
-
-      if (!admin.exists || admin.data().role !== "admin") return;
-
-      const draw = await drawRef.get({ source: "server" });
-      const result = await resultRef.get({ source: "server" });
-
-      if (draw.data()?.status !== "completed" ||
-          result.data()?.status !== "completed") return;
-
-      const started = result.data().startedAt?.toMillis();
-
-      if (!started || Date.now() - started < 180000) return;
-
-      const close = document.getElementById("cinemaClose");
-      const screen = document.getElementById("cinemaDraw");
-
-      if (screen && !screen.hidden && close?.hidden) return;
-
-      await settingsRef.update({
-        RegistrationOpen: false
-      });
-
-      if (msg) msg.textContent = "در حال پاک‌سازی جشنواره...";
-
+      if (!(await isAdmin())) throw new Error("دسترسی مدیر تأیید نشد.");
+      msg.textContent = "در حال بستن ثبت‌نام و پاک‌سازی...";
+      await settings.update({RegistrationOpen:false});
+      // حذف در بسته‌های کوچک برای محدودیت Firestore
       while (true) {
-        const snapshot = await db.collection("participants")
-          .limit(100).get({ source: "server" });
-
+        const snapshot = await db.collection("participants").limit(400).get({source:"server"});
         if (snapshot.empty) break;
-
         const batch = db.batch();
-
-        snapshot.docs.forEach(doc => {
-          batch.delete(doc.ref);
-        });
-
+        snapshot.docs.forEach(doc=>batch.delete(doc.ref));
         await batch.commit();
       }
-
-      await db.runTransaction(async transaction => {
-        const currentDraw = await transaction.get(drawRef);
-        const currentResult = await transaction.get(resultRef);
-
-        if (currentDraw.data()?.status !== "completed" ||
-            currentResult.data()?.status !== "completed") {
-          throw new Error("وضعیت جشنواره تغییر کرده است.");
-        }
-
-        transaction.set(drawRef, {
-          status: "pending"
-        });
-
-        transaction.set(resultRef, {
-          status: "pending"
-        });
-      });
-
-      if (screen) screen.hidden = true;
-
-      ["cinemaParticipants", "cinemaName",
-       "cinemaAnnouncement", "cinemaCount",
-       "cinemaCountdown"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = "";
-      });
-
-      if (msg) {
-        msg.textContent =
-          "جشنواره پاک‌سازی شد و آماده ثبت‌نام جدید است.";
-      }
-
-    } catch (error) {
-      console.error("Festival reset:", error);
-
-      if (msg) {
-        msg.textContent =
-          "خطا در پاک‌سازی؛ سیستم دوباره تلاش می‌کند.";
-      }
+      const del = firebase.firestore.FieldValue.delete();
+      const batch = db.batch();
+      batch.update(draw,{status:"pending",winnerName:del,winnerPhone:del,startedAt:del});
+      batch.update(result,{status:"pending",winnerName:del,participants:del,startedAt:del});
+      batch.update(settings,{RegistrationOpen:true});
+      await batch.commit();
+      msg.textContent = "✅ جشنواره جدید آغاز شد؛ تمام ثبت‌نام‌ها صفر شدند.";
+      document.getElementById("registrationStatus").textContent = "🟢 باز";
+      controls[0].disabled=true; controls[1].disabled=false; controls[2].disabled=true;
+      document.getElementById("refreshParticipants").click();
+    } catch(e) {
+      console.error(e);
+      msg.textContent = "❌ پاک‌سازی تکمیل نشد؛ ممکن است بخشی حذف شده باشد. ثبت‌نام را بسته نگه دارید و دوباره تلاش کنید. " + e.message;
     } finally {
-      cleaning = false;
+      busy=false;
+      try { btn.disabled=!(await isAdmin()); } catch(e) { btn.disabled=true; }
     }
-  }
-
-  auth.onAuthStateChanged(user => {
-    if (unsubscribe) unsubscribe();
-    if (timer) clearInterval(timer);
-
-    unsubscribe = null;
-    timer = null;
-
-    if (!user) return;
-
-    unsubscribe = resultRef.onSnapshot(doc => {
-      if (doc.data()?.status === "completed") {
-        resetFestival();
-      }
-    });
-
-    timer = setInterval(resetFestival, 5000);
   });
 })();
