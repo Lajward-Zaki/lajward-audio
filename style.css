@@ -820,3 +820,15 @@ button:disabled {
     animation: none !important;
   }
 }
+/* جلوه‌های سه‌بعدی جشنواره */
+.cinema-stage { perspective: 850px; transform-style: preserve-3d; background: radial-gradient(ellipse at 50% 10%,#345887,#071020 70%); box-shadow: 0 0 45px #e8b84a66,inset 0 0 50px #e8b84a33; }
+#cinemaParticipants { position:relative; perspective:700px; }
+#cinemaParticipants > div { transition:transform .15s,background .15s; }
+#cinemaParticipants .active { transform:translateZ(20px) scale(1.07); }
+#cinemaName { transform-style:preserve-3d; }
+#cinemaDraw.winner .cinema-stage { border-color:#ffe9a0; box-shadow:0 0 65px #ffcc5588,inset 0 0 40px #ffcc5544; }
+#cinemaDraw.winner #cinemaName { animation: cinemaWinner 1.5s ease both; text-shadow:0 3px #99701d,0 6px #62430e,0 9px 15px #000,0 0 35px gold; }
+#repeatWinner,#replayDraw { margin:15px auto; }
+
+#resetFestival { background:linear-gradient(135deg,#c74343,#791d30);color:white; }
+#resetMessage { color:#ffdc79;text-align:center;overflow-wrap:anywhere;margin:12px 0; }
