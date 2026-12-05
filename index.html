@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152f">
+  <title>قرعه‌کشی وای‌فای لاجورد هندوکش</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+  <header class="main-header">
+    <div class="brand">
+      <div class="brand-logo">🏆</div>
+      <div>
+        <h2>لاجورد هندوکش</h2>
+        <p>با نمایندگی داکتر ذکی</p>
+      </div>
+    </div>
+    <button class="admin-open" id="adminOpen">مدیریت</button>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-glow"></div>
+      
+<span class="top-label">✨ اولین جشنواره بزرگ رایگان ✨</span>
+
+      <h1>قرعه‌کشی بزرگ<br>
+        <span>وای‌فای لاجورد هندوکش</span>
+      </h1>
+      <p class="hero-description">
+        شانس خود را امتحان کنید؛ شاید برنده خوش‌شانس این هفته شما باشید!
+      </p>
+      <div class="hero-trophy">🏆</div>
+      <a href="#packages" class="main-button">شرکت در قرعه‌کشی</a>
+ <button id="testAudio" class="main-button" type="button">🔊 آزمایش صدا</button>   
+<p class="hero-note">۱۰ دوست جدید معرفی کنید و یک شانس رایگان دریافت کنید!</p>
+
+    </section>
+
+
+<section class="section" id="packages">
+  <h2 class="section-title">🎁 جایزه ویژه جشنواره</h2>
+  <p class="section-subtitle">
+    اولین جشنواره رایگان لاجورد هندوکش
+  </p>
+
+  <div class="prize-grid" style="grid-template-columns: 1fr;">
+
+    <article class="prize-card gold-card">
+      <div class="prize-icon">🎁</div>
+
+      <h3>جایزه بزرگ جشنواره</h3>
+
+      <h2>۱۰ جی بی اینترنت</h2>
+
+      <p>کارت اینترنت وای‌فای لاجورد هندوکش</p>
+
+      <div class="price">کاملاً رایگان</div>
+
+      <p>به ارزش ۱۷۰ افغانی</p>
+
+      <div class="minimum">
+        معرفی ۱۰ عضو جدید با رضایت خودشان
+      </div>
+
+      <a href="#registration" class="main-button">
+        ثبت‌نام رایگان
+      </a>
+    </article>
+
+  </div>
+</section>
+
+    
+<section class="section registration" id="registration">
+
+  <h2 class="section-title">📝 ثبت‌نام رایگان جشنواره</h2>
+
+  <p class="section-subtitle">
+    برای دریافت شانس برنده‌شدن ۱۰ جی بی اینترنت رایگان، معلومات خود را وارد کنید.
+  </p>
+
+  <form id="registrationForm">
+
+    <label for="customerName">نام و تخلص</label>
+    <input id="customerName" name="name" type="text"
+      placeholder="نام کامل شما" required>
+
+    <label for="customerPhone">شماره واتساپ</label>
+    <input id="customerPhone" name="phone" type="tel"
+      placeholder="07XXXXXXXX" required>
+
+    <label for="invitedCount">تعداد دوستان معرفی‌شده</label>
+    <input id="invitedCount" type="number"
+      min="10" step="1" placeholder="حداقل ۱۰ نفر" required>
+
+    <div class="registration-warning">
+      🎁 اشتراک در این جشنواره کاملاً رایگان است.
+      پس از تأیید معرفی ۱۰ عضو جدید با رضایت خودشان توسط مدیر، یک شانس دریافت می‌کنید.
+      هر شخص فقط یک شانس دارد.
+    </div>
+
+    <button type="submit" class="main-button" id="registerButton">
+      ثبت درخواست رایگان
+    </button>
+
+    <p id="registrationMessage" aria-live="polite"></p>
+
+  </form>
+
+</section>
+
+
+    
+<section class="section rules">
+
+  <h2 class="section-title">📜 شرایط جشنواره رایگان</h2>
+
+  <ul>
+    <li>اشتراک در جشنواره کاملاً رایگان است.</li>
+
+    <li>جایزه جشنواره ۱۰ جی بی اینترنت به ارزش ۱۷۰ افغانی است.</li>
+
+    <li>هر اشتراک‌کننده باید ۱۰ عضو جدید را با رضایت خودشان به گروه واتساپ معرفی کند.</li>
+
+    <li>پس از بررسی و تأیید مدیر، هر شخص یک شانس دریافت می‌کند.</li>
+
+    <li>ثبت‌نام تکراری پذیرفته نمی‌شود.</li>
+
+    <li>برنده به‌صورت تصادفی از میان اشتراک‌کنندگان تأییدشده انتخاب می‌شود.</li>
+
+    <li>نتیجه جشنواره به‌صورت زنده و هیجان‌انگیز اعلام خواهد شد.</li>
+  </ul>
+
+</section>
+
+
+    <section class="winner-section" id="winnerSection">
+      <div class="winner-crown">👑</div>
+      <h2>برنده خوش‌شانس قرعه‌کشی</h2>
+      <div class="winner-name" id="winnerName">
+        منتظر اعلام برنده باشید
+      </div>
+      <p id="winnerPrize">نتیجه قرعه‌کشی به‌زودی اعلام می‌شود</p>
+      <div class="confetti" id="confetti"></div>
+    </section>
+
+    <section class="admin-section" id="adminPanel">
+      <h2>🔐 ورود مدیر سیستم</h2>
+      <form id="adminLoginForm">
+        <label for="adminEmail">ایمیل مدیر</label>
+        <input type="email" id="adminEmail" required
+          placeholder="ایمیل مدیر">
+
+        <label for="adminPassword">رمز عبور</label>
+        <input type="password" id="adminPassword" required
+          placeholder="رمز عبور">
+
+        <button type="submit" class="main-button">
+          ورود به مدیریت
+        </button>
+      </form>
+
+      <p id="adminMessage" aria-live="polite"></p>
+
+      <div id="adminDashboard" hidden>
+  <h3>🏆 پنل مدیریت لاجورد هندوکش</h3>
+
+  <div id="adminPrivateData"></div>
+
+  <div class="admin-stats">
+
+  <div class="stat-card">
+    <h4>وضعیت سیستم</h4>
+    <p id="systemStatus">در انتظار بررسی</p>
+  </div>
+
+  <div class="stat-card">
+    <h4>وضعیت ثبت‌نام</h4>
+    <p id="registrationStatus">در انتظار بررسی</p>
+  </div>
+
+  <div class="stat-card">
+    <h4>👥 مجموع ثبت‌نام‌ها</h4>
+    <p id="totalParticipants">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h4>⏳ در انتظار تأیید</h4>
+    <p id="pendingParticipants">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h4>✅ تأییدشده‌ها</h4>
+    <p id="approvedParticipants">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h4>❌ ردشده‌ها</h4>
+    <p id="rejectedParticipants">0</p>
+  </div>
+
+  <div class="stat-card" style="grid-column: 1 / -1;">
+    <h4>🎁 جایزه جشنواره</h4>
+    <p>۱۰ جی بی رایگان</p>
+  </div>
+
+</div>
+
+<div class="participants-panel">
+
+  <h3>👥 فهرست اشتراک‌کنندگان</h3>
+
+  <p id="participantsMessage" aria-live="polite">
+    در انتظار دریافت معلومات
+  </p>
+
+  <div id="participantsList"></div>
+
+  <button type="button" class="main-button" id="refreshParticipants">
+    🔄 تازه‌سازی فهرست
+  </button>
+
+</div>
+
+<div class="festival-controls">
+
+  <h3>🎛️ کنترل جشنواره</h3>
+
+  <button type="button" class="main-button" id="openRegistration" disabled>
+    🟢 باز کردن ثبت‌نام
+  </button>
+
+  <button type="button" class="main-button" id="closeRegistration" disabled>
+    🔴 بستن ثبت‌نام
+  </button>
+
+  <button type="button" class="main-button" id="startDraw" disabled>
+    🏆 آغاز قرعه‌کشی
+  </button>
+
+  <p id="festivalMessage" aria-live="polite">
+    در انتظار فعال‌سازی سیستم
+  </p>
+
+</div>
+
+        
+  <button id="logoutButton">
+    خروج از مدیریت
+  </button>
+</div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>🏆 لاجورد هندوکش</div>
+    <p>با نمایندگی داکتر ذکی</p>
+    <p>با آرزوی موفقیت برای تمام اشتراک‌کنندگان</p>
+    <small>© تمام حقوق محفوظ است</small>
+  </footer>
+  <!-- صحنه سینمایی قرعه‌کشی -->
+<section id="cinemaDraw" dir="rtl" hidden>
+
+  <div class="cinema-stars"></div>
+  <div class="cinema-lights"></div>
+
+  <div class="cinema-brand">
+    🏆 لاجورد هندوکش
+  </div>
+
+  <div class="cinema-subtitle">
+    با نمایندگی داکتر ذکی
+  </div>
+
+  <h2 class="cinema-title">
+    جشنواره بزرگ قرعه‌کشی رایگان
+  </h2>
+
+  <div id="cinemaCount"></div>
+
+  <div id="cinemaParticipants"></div>
+
+  <div class="cinema-stage">
+
+    <div class="cinema-trophy">🏆</div>
+
+    <div id="cinemaCountdown"></div>
+
+    <div id="cinemaName">
+      لحظه هیجان‌انگیز نزدیک است...
+    </div>
+
+    <div id="cinemaAnnouncement"></div>
+
+  </div>
+
+  <canvas id="cinemaConfetti"></canvas>
+
+  <button id="cinemaSound" type="button">
+    🔊 فعال‌سازی صدا
+  </button>
+
+  <button id="cinemaClose" type="button" hidden>
+    بازگشت به صفحه اصلی
+  </button>
+
+</section>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="./script.js"></script>
+  
+<style>
+  #adminPanel,
+  #adminOpen {
+    display: none !important;
+  }
+
+  body.manager-mode #adminPanel {
+    display: block !important;
+  }
+
+  body.manager-mode #adminOpen {
+    display: inline-flex !important;
+  }
+</style>
+
+<script>
+  if (new URLSearchParams(location.search)
+      .get("admin") === "1") {
+    document.body.classList.add("manager-mode");
+  }
+</script>
+
+</body>
+</html>

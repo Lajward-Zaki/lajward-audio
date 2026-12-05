@@ -1,0 +1,822 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  background: #061329;
+  color: #fff;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+.main-header {
+  background: linear-gradient(120deg, #07152f, #102d55);
+  border-bottom: 1px solid #c49b35;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  font-size: 38px;
+}
+
+.brand h2 {
+  color: #ffd76b;
+  font-size: 19px;
+}
+
+.brand p {
+  color: #c7d4e8;
+  font-size: 12px;
+}
+
+button, a {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.admin-open {
+  background: transparent;
+  color: #ffd76b;
+  border: 1px solid #d5a83b;
+  padding: 8px 18px;
+  border-radius: 25px;
+}
+
+.hero {
+  min-height: 570px;
+  padding: 65px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #174477 0%, #091c39 55%, #061329 100%);
+}
+
+.hero-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: #eebd47;
+  filter: blur(120px);
+  opacity: .18;
+  left: 10%;
+  top: 20%;
+}
+
+.top-label {
+  display: inline-block;
+  color: #ffdc7a;
+  border: 1px solid #d5ad52;
+  border-radius: 30px;
+  padding: 5px 20px;
+  font-size: 13px;
+  position: relative;
+}
+
+.hero h1 {
+  position: relative;
+  font-size: clamp(27px, 6vw, 48px);
+  line-height: 1.7;
+  margin-top: 28px;
+  color: #fff;
+  text-shadow: 0 4px 20px #000;
+}
+
+.hero h1 span {
+  color: #ffd76b;
+  text-shadow: 0 0 18px #e7a92f;
+}
+
+.hero-description {
+  color: #d5e3f5;
+  margin-top: 15px;
+}
+
+.hero-trophy {
+  font-size: 105px;
+  margin: 20px auto;
+  animation: trophyFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 25px #e6ad37);
+}
+
+@keyframes trophyFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-16px) rotate(4deg); }
+}
+
+.main-button {
+  display: inline-block;
+  border: none;
+  background: linear-gradient(135deg, #ffe58a, #d89c22, #ffdf70);
+  color: #18213a;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 13px 30px;
+  border-radius: 35px;
+  text-decoration: none;
+  box-shadow: 0 5px 25px #d8a32d66;
+  transition: .3s;
+}
+
+.main-button:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 35px #f6c44e99;
+}
+
+.hero-note {
+  color: #c7d8ec;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.section {
+  max-width: 1050px;
+  padding: 55px 18px;
+  margin: auto;
+}
+
+.section-title {
+  color: #ffda73;
+  text-align: center;
+  font-size: 26px;
+}
+
+.section-subtitle {
+  color: #aebed3;
+  text-align: center;
+  margin: 8px 0 30px;
+}
+
+.prize-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.prize-card {
+  text-align: center;
+  padding: 30px 18px;
+  border-radius: 22px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #142e50, #09182e);
+  border: 1px solid #d7ae4d;
+  box-shadow: 0 12px 35px #0006;
+  transition: .3s;
+}
+
+.prize-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px #d7ae4d33;
+}
+
+.gold-card {
+  border-color: #e6b94f;
+}
+
+.blue-card {
+  border-color: #65b8ff;
+}
+
+.prize-icon {
+  font-size: 55px;
+}
+
+.prize-card h3 {
+  color: #ffd66b;
+}
+
+.prize-card h2 {
+  font-size: 27px;
+  margin: 8px 0;
+}
+
+.price {
+  color: #ffe18b;
+  font-size: 27px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.minimum {
+  display: inline-block;
+  margin: 15px 0;
+  padding: 5px 18px;
+  background: #ffffff12;
+  border-radius: 25px;
+  color: #cce2ff;
+}
+
+.choose-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #f7d87a, #d39a29);
+  color: #17233c;
+  font-weight: bold;
+}
+
+.registration {
+  background: #0c203b;
+  border-radius: 25px;
+  border: 1px solid #28496f;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+form {
+  max-width: 600px;
+  margin: auto;
+}
+
+label {
+  display: block;
+  color: #f6d477;
+  margin: 17px 0 7px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #496587;
+  background: #07162b;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #f3ca62;
+  box-shadow: 0 0 10px #f3ca6233;
+}
+
+.registration-warning {
+  margin: 20px 0;
+  padding: 12px;
+  background: #72551a33;
+  border-right: 4px solid #e5b744;
+  color: #ffdf8a;
+  font-size: 13px;
+}
+
+#registrationForm .main-button {
+  width: 100%;
+}
+
+#registrationMessage,
+#adminMessage {
+  text-align: center;
+  margin-top: 15px;
+  color: #ffe18b;
+}
+
+.rules {
+  background: #0a1c34;
+  border-radius: 20px;
+  margin-bottom: 45px;
+}
+
+.rules ul {
+  padding: 20px 25px;
+}
+
+.rules li {
+  margin: 10px 0;
+  color: #d5e1f1;
+}
+
+.winner-section {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 65px 15px;
+  background:
+    radial-gradient(circle, #294c75, #07152b 75%);
+  border-top: 2px solid #d6a943;
+  border-bottom: 2px solid #d6a943;
+}
+
+.winner-crown {
+  font-size: 65px;
+  filter: drop-shadow(0 0 15px gold);
+  animation: trophyFloat 2.5s infinite;
+}
+
+.winner-section h2 {
+  color: #ffe08a;
+  font-size: 27px;
+  margin: 15px;
+}
+
+.winner-name {
+  color: #fff0ae;
+  font-size: clamp(25px, 7vw, 48px);
+  font-weight: bold;
+  text-shadow: 0 0 15px #e9b842, 0 0 35px #d39b27;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-section {
+  max-width: 650px;
+  margin: 45px auto;
+  padding: 25px;
+  background: #0d203b;
+  border: 1px solid #405c7d;
+  border-radius: 20px;
+}
+
+.admin-section h2,
+.admin-section h3 {
+  color: #ffdc79;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#logoutButton {
+  background: #a33c3c;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  background: #030b18;
+  border-top: 1px solid #d5a943;
+  color: #d4dfed;
+}
+
+footer div {
+  color: #ffd76b;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+footer small {
+  color: #8499b2;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .prize-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 520px;
+    padding-top: 45px;
+  }
+
+  .section {
+    padding: 38px 14px;
+  }
+
+  .admin-section {
+    margin: 25px 12px;
+  }
+}
+/* طراحی پنل مدیریت */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  background: linear-gradient(145deg, #173657, #09182e);
+  border: 1px solid #d5a943;
+  border-radius: 18px;
+  padding: 20px 12px;
+  text-align: center;
+  box-shadow: 0 5px 20px #0005;
+}
+
+.stat-card h4 {
+  color: #ffdc79;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.stat-card p {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#adminPrivateData {
+  text-align: center;
+  color: #8ee6ac;
+  margin: 15px 0;
+}
+
+#logoutButton {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+}
+/* طراحی فهرست اشتراک‌کنندگان */
+
+.participants-panel,
+.festival-controls {
+  background: linear-gradient(145deg, #142e50, #09182e);
+  border: 1px solid #d5a943;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 25px 0;
+}
+
+#participantsMessage,
+#festivalMessage {
+  text-align: center;
+  color: #ffdc79;
+  margin: 15px 0;
+}
+
+#participantsList {
+  display: grid;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.festival-controls button,
+#refreshParticipants {
+  width: 100%;
+  margin: 8px 0;
+}
+
+#openRegistration {
+  background: linear-gradient(135deg, #249b63, #12633e);
+  color: white;
+}
+
+#closeRegistration {
+  background: linear-gradient(135deg, #d84a4a, #922828);
+  color: white;
+}
+
+#startDraw {
+  background: linear-gradient(135deg, #ffe58a, #d89c22);
+  color: #18213a;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+/* طراحی منظم پنل مدیریت */
+
+#adminDashboard .admin-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+#adminDashboard .stat-card {
+  min-height: 100px;
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+#adminDashboard .stat-card h4 {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+#adminDashboard .stat-card p {
+  font-size: 23px;
+  font-weight: bold;
+  margin: 0;
+}
+
+#approvedParticipants {
+  color: #8ee6ac;
+}
+
+#rejectedParticipants {
+  color: #ff7777;
+}
+
+#pendingParticipants {
+  color: #ffd76a;
+}
+
+#adminDashboard button {
+  border-radius: 12px;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: bold;
+  box-sizing: border-box;
+}
+
+#participantsList > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#participantsList > div > p {
+  grid-column: 1 / -1;
+  margin: 3px 0;
+}
+
+#participantsList button {
+  width: 100%;
+  margin: 0 !important;
+  padding: 10px 5px;
+  box-shadow: none;
+}
+
+#adminDashboard .festival-controls button {
+  width: 100%;
+  margin: 6px 0;
+}
+
+#adminDashboard button:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+}
+/* طراحی سینمایی قرعه‌کشی */
+
+#cinemaDraw[hidden] {
+  display: none !important;
+}
+
+#cinemaDraw {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow-y: auto;
+  isolation: isolate;
+  padding: 25px 15px;
+  box-sizing: border-box;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(
+    ellipse at center,
+    #193b65 0%,
+    #09182e 50%,
+    #02050d 100%
+  );
+  perspective: 1000px;
+}
+
+.cinema-brand {
+  font-size: 30px;
+  font-weight: 900;
+  color: #ffd76a;
+  text-shadow: 0 0 25px #ffb300;
+}
+
+.cinema-subtitle {
+  color: #ddd;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.cinema-title {
+  font-size: clamp(22px, 5vw, 36px);
+  color: #ffe29a;
+  margin: 25px 0;
+  text-shadow: 0 0 20px #dba520;
+}
+
+#cinemaCount {
+  color: #ffd76a;
+  font-size: 17px;
+  margin: 15px 0;
+}
+
+#cinemaParticipants {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 12px;
+  border: 1px solid #b89242;
+  border-radius: 18px;
+  background: #ffffff08;
+}
+
+#cinemaParticipants > * {
+  padding: 8px 15px;
+  border: 1px solid #8b713a;
+  border-radius: 12px;
+  background: #142c49;
+  color: #fff;
+  font-size: 14px;
+}
+
+#cinemaParticipants .active {
+  color: #09182e;
+  background: #ffd76a;
+  box-shadow: 0 0 25px #ffcf40;
+}
+
+.cinema-stage {
+  position: relative;
+  margin: 25px auto;
+  padding: 30px 12px;
+  max-width: 650px;
+  border: 2px solid #d4af37;
+  border-radius: 30px;
+  background: linear-gradient(
+    145deg,
+    #1b3558,
+    #050c19
+  );
+  box-shadow:
+    0 0 40px #d4af3744,
+    inset 0 0 35px #d4af3722,
+    0 20px 40px #0008;
+}
+
+.cinema-trophy {
+  font-size: 85px;
+  filter: drop-shadow(0 0 25px gold);
+  animation: cinemaFloat 3s infinite ease-in-out;
+}
+
+#cinemaCountdown {
+  font-size: 65px;
+  font-weight: 900;
+  color: #ffd76a;
+  text-shadow: 0 0 30px gold;
+}
+
+#cinemaName {
+  min-height: 80px;
+  display: grid;
+  place-items: center;
+  overflow-wrap: anywhere;
+  font-size: clamp(26px, 7vw, 50px);
+  font-weight: 900;
+  color: #ffe08a;
+  text-shadow:
+    0 3px 0 #89601a,
+    0 6px 10px #000,
+    0 0 25px #ffca28;
+}
+
+#cinemaAnnouncement {
+  color: #fff1c2;
+  font-size: 20px;
+  line-height: 2;
+  margin-top: 15px;
+}
+
+#cinemaDraw.winner #cinemaName {
+  animation: cinemaWinner 1.5s ease both;
+}
+
+.cinema-stars {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px),
+    radial-gradient(#ffd76a 1px, transparent 1px);
+  background-size: 45px 45px, 73px 73px;
+  animation: cinemaStars 20s linear infinite;
+}
+
+.cinema-lights {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg at 50% 45%,
+    transparent,
+    #ffd76a22,
+    transparent,
+    #62baff22,
+    transparent
+  );
+  animation: cinemaLights 8s infinite alternate;
+}
+
+#cinemaConfetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#cinemaSound,
+#cinemaClose {
+  position: relative;
+  z-index: 6;
+  margin: 10px;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(
+    135deg,
+    #fff0a0,
+    #d4a017
+  );
+  color: #09182e;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ffd76a55;
+}
+
+#cinemaClose[hidden] {
+  display: none !important;
+}
+
+@keyframes cinemaFloat {
+  0%, 100% {
+    transform: translateY(0) rotateY(-12deg);
+  }
+  50% {
+    transform: translateY(-15px) rotateY(12deg);
+  }
+}
+
+@keyframes cinemaStars {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 90px 180px, 146px 146px;
+  }
+}
+
+@keyframes cinemaLights {
+  from {
+    transform: rotate(-15deg);
+    opacity: 0.4;
+  }
+  to {
+    transform: rotate(15deg);
+    opacity: 1;
+  }
+}
+
+@keyframes cinemaWinner {
+  0% {
+    transform: scale(0.3) rotateY(90deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.12) rotateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cinemaDraw * {
+    animation: none !important;
+  }
+}
