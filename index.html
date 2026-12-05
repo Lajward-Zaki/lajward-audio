@@ -147,6 +147,7 @@
       </div>
       <p id="winnerPrize">نتیجه قرعه‌کشی به‌زودی اعلام می‌شود</p>
       <div class="confetti" id="confetti"></div>
+<button id="replayDraw" class="main-button" type="button" hidden>🎬 بازپخش قرعه‌کشی</button>
     </section>
 
     <section class="admin-section" id="adminPanel">
@@ -243,6 +244,8 @@
     🏆 آغاز قرعه‌کشی
   </button>
 
+  <button type="button" class="main-button" id="resetFestival" disabled>🔄 پاک‌سازی و آغاز جشنواره جدید</button>
+  <p id="resetMessage" aria-live="polite"></p>
   <p id="festivalMessage" aria-live="polite">
     در انتظار فعال‌سازی سیستم
   </p>
@@ -306,6 +309,7 @@
     🔊 فعال‌سازی صدا
   </button>
 
+  <button id="repeatWinner" class="main-button" type="button" hidden>🔊 تکرار نام برنده</button>
   <button id="cinemaClose" type="button" hidden>
     بازگشت به صفحه اصلی
   </button>
